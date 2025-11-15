@@ -5,6 +5,26 @@ retrieval augmented generation (RAG) over curated markdown docs with SQL over
 the bundled SQLite database. Responses are typed, auditable, and cite both DB
 tables and doc snippets.
 
+## Project structure
+```
+retail-analytics-copilot/
+├─ agent/
+│  ├─ graph_hybrid.py          # LangGraph state machine + repair loop
+│  ├─ dspy_signatures.py       # DSPy signatures/modules + optimizer hook
+│  ├─ local_lm.py              # Rule-based router/NL→SQL/synth fallbacks
+│  ├─ rag/retrieval.py         # TF-IDF retriever over docs/
+│  ├─ tools/sqlite_tool.py     # SQLite helper + schema/repair utilities
+│  └─ training/sql_examples.py # Tiny NL→SQL train/eval set
+├─ data/northwind.sqlite       # Local Northwind database
+├─ docs/*.md                   # 1997 marketing/KPI/catalog/policy corpus
+├─ run_agent_hybrid.py         # CLI entrypoint (batch JSONL contract)
+├─ sample_questions_hybrid_eval.jsonl # Provided 6-question eval batch
+├─ outputs_hybrid.jsonl        # Example run results (agent CLI output)
+├─ scripts/                    # DSPy optimizer + helper scripts
+├─ test_dspy.py                # Smoke tests for rule LMs and graph wiring
+└─ requirements.txt            # Python dependencies
+```
+
 ## What’s inside
 - **LangGraph agent** routed pipeline (router → retriever → planner → NL→SQL
   (DSPy) → executor → synthesizer → repair) with JSONL traces per prompt in
